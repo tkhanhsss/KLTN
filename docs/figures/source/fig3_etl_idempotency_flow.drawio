@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" modified="2026-12-21T03:10:00.000Z" agent="draw.io" version="24.7.0" type="device">
+  <diagram id="etl-idempotency-flow" name="Luong-ETL-Luy-dang">
+    <mxGraphModel dx="1240" dy="480" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="440" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- START PILL -->
+        <mxCell id="n_start" value="&lt;b&gt;Bắt đầu nạp&lt;/b&gt;&lt;br/&gt;(kỳ YYYY-MM)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="20" y="112" width="115" height="56" as="geometry"/>
+        </mxCell>
+
+        <!-- STEP 1: READ & SCHEMA -->
+        <mxCell id="n_read" value="&lt;b&gt;1. Đọc Parquet&lt;/b&gt;&lt;br/&gt;Kiểm tra 33 cột nguồn&lt;br/&gt;&amp;amp; tính mã SHA-256" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="165" y="102" width="150" height="76" as="geometry"/>
+        </mxCell>
+
+        <!-- DECISION 1: SCHEMA VALID -->
+        <mxCell id="d_schema" value="&lt;b&gt;Đủ cấu trúc&lt;br/&gt;cột nguồn?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="348" y="92" width="116" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- FAIL-FAST BOX -->
+        <mxCell id="n_failfast" value="&lt;b&gt;Dừng sớm (Fail-Fast)&lt;/b&gt;&lt;br/&gt;Chưa mở giao dịch;&lt;br/&gt;ghi lỗi pipeline_runs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="326" y="295" width="160" height="76" as="geometry"/>
+        </mxCell>
+
+        <!-- ATOMIC TRANSACTION BOUNDARY -->
+        <mxCell id="tx_box" value="Giao dịch nguyên tử (BEGIN TRANSACTION — cô lập theo report_month)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#333333;dashed=1;dashPattern=6 4;verticalAlign=top;align=center;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#000000;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="505" y="30" width="475" height="215" as="geometry"/>
+        </mxCell>
+
+        <!-- STEP 2: DELETE-INSERT -->
+        <mxCell id="n_delins" value="&lt;b&gt;2. Delete–Insert&lt;/b&gt;&lt;br/&gt;Xóa &amp;amp; nạp lại Raw,&lt;br/&gt;Staging theo tháng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="525" y="102" width="135" height="76" as="geometry"/>
+        </mxCell>
+
+        <!-- STEP 3: UPSERT DIM & FACT -->
+        <mxCell id="n_upsert" value="&lt;b&gt;3. Upsert &amp;amp; Load&lt;/b&gt;&lt;br/&gt;Cập nhật 5 Dim (giữ SK),&lt;br/&gt;nạp Fact &amp;amp; Mart" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="685" y="102" width="142" height="76" as="geometry"/>
+        </mxCell>
+
+        <!-- DECISION 2: DQ & REC -->
+        <mxCell id="d_qa" value="&lt;b&gt;DQ-01..04 &amp;amp;&lt;br/&gt;Đối soát = 0?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="850" y="92" width="114" height="96" as="geometry"/>
+        </mxCell>
+
+        <!-- COMMIT BOX -->
+        <mxCell id="n_commit" value="&lt;b&gt;COMMIT &amp;amp; Hoàn tất&lt;/b&gt;&lt;br/&gt;Cập nhật load_count += 1&lt;br/&gt;Xuất Parquet cho Power BI" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.6;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="100" width="160" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- ROLLBACK BOX -->
+        <mxCell id="n_rollback" value="&lt;b&gt;ROLLBACK giao dịch&lt;/b&gt;&lt;br/&gt;Hủy sạch tháng lỗi,&lt;br/&gt;bảo toàn dữ liệu tháng cũ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;strokeWidth=1.2;dashed=1;dashPattern=4 3;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="822" y="295" width="170" height="76" as="geometry"/>
+        </mxCell>
+
+        <!-- MANIFEST DB CYLINDER -->
+        <mxCell id="n_manifest" value="&lt;b&gt;meta.file_manifest&lt;/b&gt;&lt;br/&gt;&amp;amp; pipeline_runs&lt;br/&gt;(SHA-256, log chạy)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="285" width="130" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- CONNECTORS -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;" edge="1" source="n_start" target="n_read" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;" edge="1" source="n_read" target="d_schema" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3_no" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;dashed=1;fontFamily=Helvetica;fontSize=11;fontStyle=2;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" source="d_schema" target="n_failfast" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3_yes" value="Đạt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" source="d_schema" target="n_delins" parent="1"><mxGeometry x="-0.25" y="6" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;" edge="1" source="n_delins" target="n_upsert" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;" edge="1" source="n_upsert" target="d_qa" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6_yes" value="Đạt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.3;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" source="d_qa" target="n_commit" parent="1"><mxGeometry x="0.25" y="6" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e6_no" value="Lỗi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;dashed=1;fontFamily=Helvetica;fontSize=11;fontStyle=2;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" source="d_qa" target="n_rollback" parent="1"><mxGeometry x="0.42" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
+
+        <!-- AUDIT LOG DASHED ARROWS -->
+        <mxCell id="e_log_ok" value="Ghi nhận" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#333333;strokeWidth=1.1;fontFamily=Helvetica;fontSize=10.5;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" source="n_commit" target="n_manifest" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_log_rb" value="FAILED" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#333333;strokeWidth=1.1;fontFamily=Helvetica;fontSize=10;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" source="n_rollback" target="n_manifest" parent="1"><mxGeometry y="5" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

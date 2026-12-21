@@ -1,0 +1,30 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw sensitive business data (NEVER commit to public repo!)
+data_20_X_T2_T8_2026.xlsx
+data/raw_source/
+data/raw_monthly/
+*.xlsx
+!docs/*.xlsx
+!config/*.xlsx
+
+# Local DuckDB warehouse & heavy mart exports
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+data/mart_exports/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.xlsx
+.vscode/
+.idea/

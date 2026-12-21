@@ -1,0 +1,73 @@
+// Customer & Market Data Mart — Star Schema (HS Chapter 20, 02-08/2026)
+// Paste directly into https://dbdiagram.io to visualize or export high-DPI ERD.
+
+Table mart.fact_export_line {
+  export_line_sk varchar [pk, note: 'SHA256(report_month | source_month_row_num)']
+  date_sk integer [ref: > mart.dim_date.date_sk]
+  customer_sk integer [ref: > mart.dim_customer.customer_sk]
+  exporter_sk integer [ref: > mart.dim_exporter.exporter_sk]
+  market_sk integer [ref: > mart.dim_market.market_sk]
+  product_sk integer [ref: > mart.dim_product.product_sk]
+  report_month varchar
+  declaration_no varchar [note: 'COUNT(DISTINCT declaration_no) for shipment count']
+  contract_date date
+  incoterms varchar
+  payment_method varchar
+  currency_code varchar
+  raw_uom varchar
+  raw_quantity double
+  std_weight_kg double [note: 'Converted only from kg/ton/lbs; barrel protected']
+  unit_price_usd double
+  reported_usd_value double [note: '100% preserved for Raw=Mart reconciliation']
+  dq_price_mismatch_flag boolean
+  dq_severe_price_anomaly_flag boolean
+  is_analytical_valid boolean [note: 'Clean Analytical Scope filter']
+
+  Note: 'Grain: 1 line item on an export customs declaration (101,977 rows)'
+}
+
+Table mart.dim_date {
+  date_sk integer [pk, note: 'YYYYMMDD']
+  full_date date
+  year integer
+  quarter integer
+  month integer
+  year_month varchar
+  day_of_week integer
+  is_weekend boolean
+}
+
+Table mart.dim_customer {
+  customer_sk integer [pk, note: '-1 = UNKNOWN']
+  customer_norm_key varchar [unique]
+  customer_display_name varchar
+  customer_type varchar [note: 'IDENTIFIED_B2B | RETAIL_AIRPORT | PASSENGER | UNKNOWN']
+  is_identifiable boolean
+  raw_variant_count integer
+}
+
+Table mart.dim_exporter {
+  exporter_sk integer [pk, note: '-1 = UNKNOWN']
+  exporter_tax_id_hash varchar [unique, note: 'Salted SHA-256 of LPAD(MST)']
+  exporter_code varchar [note: 'Pseudonymized: EXP_0001..EXP_1254']
+  raw_name_variant_count integer
+
+  Note: 'Zero Vietnamese exporter PII exposed in Mart layer'
+}
+
+Table mart.dim_market {
+  market_sk integer [pk, note: '-1 = UNKNOWN']
+  market_name_std varchar [unique]
+  market_scope varchar [note: 'INTERNATIONAL | DOMESTIC_OR_EPE | UNKNOWN']
+  region_group varchar [note: '11 standardized regions']
+}
+
+Table mart.dim_product {
+  product_sk integer [pk, note: '-1 = UNKNOWN']
+  hs_code_8 varchar [unique]
+  hs_code_6 varchar
+  hs_code_4 varchar [note: '2001..2009 per TT 31/2022/TT-BTC']
+  hs4_group_name_vi varchar
+  hs4_group_name_en varchar
+  is_juice_hs2009 boolean
+}

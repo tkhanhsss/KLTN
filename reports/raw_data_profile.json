@@ -1,0 +1,135 @@
+{
+  "generated_at_utc": "2026-12-20T18:35:57.707564+00:00",
+  "overview": {
+    "total_rows": 101977,
+    "total_columns_raw": 33,
+    "unique_declarations": 36684,
+    "date_min": "2026-02-03",
+    "date_max": "2026-08-31",
+    "total_usd_reported": 1368588531.19,
+    "hs8_distinct": 85,
+    "exporter_mst_distinct": 1254,
+    "importer_raw_distinct": 5734,
+    "importer_basic_norm_distinct": 5346,
+    "country_distinct_non_empty": 168
+  },
+  "data_quality_findings": {
+    "usd_price_mismatch_rows": 10175,
+    "usd_price_mismatch_reported_usd": 183550447.55,
+    "extreme_outlier_rows": 10,
+    "extreme_outlier_usd": 34626450.97,
+    "empty_country_rows": 7453,
+    "empty_country_usd": 11134647.63,
+    "vietnam_country_rows": 14885,
+    "vietnam_country_usd": 87977645.72,
+    "sentinel_contract_date_rows": 12163,
+    "future_contract_date_rows": 20,
+    "contract_after_declaration_rows": 248,
+    "mst_missing_leading_zero_rows": 58048,
+    "mst_length_distribution": {
+      "9": 53610,
+      "10": 38732,
+      "12": 4438,
+      "13": 5197
+    },
+    "mst_with_multiple_names": 3,
+    "uom_weight_convertible_rows": 19966,
+    "uom_weight_convertible_usd_pct": 58.24,
+    "uom_barrel_mislabeled_rows": 7912,
+    "currency_zero_rows": 89,
+    "payment_zero_rows": 1321,
+    "contract_no_zero_rows": 10525,
+    "multi_country_importers": 480
+  },
+  "case_study_usa_hs2009": {
+    "rows": 5357,
+    "total_usd": 81532372.98,
+    "distinct_importers": 277
+  },
+  "monthly_summary": [
+    {
+      "report_month": "2026-02",
+      "file_name": "export_2026_02.parquet",
+      "in_official_scope": true,
+      "row_count": 11026,
+      "unique_declarations": 4416,
+      "total_usd_reported": 148818791.0236,
+      "min_date": "2026-02-03",
+      "max_date": "2026-02-28",
+      "file_size_bytes": 830135,
+      "sha256": "a311dabbcdc94ab88f7d350c090febe91fa461b005e5efd1910c1539f10cf586"
+    },
+    {
+      "report_month": "2026-03",
+      "file_name": "export_2026_03.parquet",
+      "in_official_scope": true,
+      "row_count": 14692,
+      "unique_declarations": 6250,
+      "total_usd_reported": 172454570.8703,
+      "min_date": "2026-03-01",
+      "max_date": "2026-03-31",
+      "file_size_bytes": 1132976,
+      "sha256": "589f80cb5bbbd67d5b598dbd949a6b236ca9283bd62c030c08c965d5ba2546f9"
+    },
+    {
+      "report_month": "2026-04",
+      "file_name": "export_2026_04.parquet",
+      "in_official_scope": true,
+      "row_count": 14769,
+      "unique_declarations": 6319,
+      "total_usd_reported": 185344470.6508,
+      "min_date": "2026-04-01",
+      "max_date": "2026-04-30",
+      "file_size_bytes": 1097315,
+      "sha256": "c7a69a56bc4ee5a4aad0a8b035f3638b6fd2d68e9ee3c114dd20dd07a6c2a47a"
+    },
+    {
+      "report_month": "2026-05",
+      "file_name": "export_2026_05.parquet",
+      "in_official_scope": true,
+      "row_count": 15142,
+      "unique_declarations": 6601,
+      "total_usd_reported": 275084653.8924,
+      "min_date": "2026-05-01",
+      "max_date": "2026-05-31",
+      "file_size_bytes": 1166615,
+      "sha256": "8d687b1b38492d4b4a5392cecd55c7257ab3acc36f974e5ff7f0c368589f83ea"
+    },
+    {
+      "report_month": "2026-06",
+      "file_name": "export_2026_06.parquet",
+      "in_official_scope": true,
+      "row_count": 14791,
+      "unique_declarations": 6464,
+      "total_usd_reported": 183728765.4801,
+      "min_date": "2026-06-01",
+      "max_date": "2026-06-30",
+      "file_size_bytes": 1158031,
+      "sha256": "fc3f87e59bafc1f7453e3e259d45441a4ccd37c7353140fa6f8fea292796171b"
+    },
+    {
+      "report_month": "2026-07",
+      "file_name": "export_2026_07.parquet",
+      "in_official_scope": true,
+      "row_count": 15765,
+      "unique_declarations": 6634,
+      "total_usd_reported": 200303200.9458,
+      "min_date": "2026-07-01",
+      "max_date": "2026-07-31",
+      "file_size_bytes": 1240040,
+      "sha256": "e54c1aa4b3dd5ef9d00ad8c1aaff14afe7759bb5bf0bd76d3ab58399e12c16df"
+    },
+    {
+      "report_month": "2026-08",
+      "file_name": "export_2026_08.parquet",
+      "in_official_scope": true,
+      "row_count": 15792,
+      "unique_declarations": 6634,
+      "total_usd_reported": 202854078.3275,
+      "min_date": "2026-08-01",
+      "max_date": "2026-08-31",
+      "file_size_bytes": 1868953,
+      "sha256": "4c4aab42ca61ef364045d11ccd875758659b8b5ca2b462a0e7cdb06e904acb6d"
+    }
+  ]
+}

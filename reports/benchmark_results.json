@@ -1,0 +1,89 @@
+{
+  "generated_at_utc": "2026-12-20T19:35:23.167651+00:00",
+  "bm01_scaling": [
+    {
+      "scenario": "1_month (T2)",
+      "months_count": 1,
+      "rows_loaded": 11026,
+      "duration_sec": 0.947,
+      "throughput_rows_per_sec": 11641.3,
+      "duckdb_size_mb": 15.76,
+      "peak_python_mem_mb": 2.0
+    },
+    {
+      "scenario": "3_months (T2-T4)",
+      "months_count": 3,
+      "rows_loaded": 40487,
+      "duration_sec": 2.83,
+      "throughput_rows_per_sec": 14307.3,
+      "duckdb_size_mb": 48.76,
+      "peak_python_mem_mb": 2.03
+    },
+    {
+      "scenario": "7_months (T2-T8)",
+      "months_count": 7,
+      "rows_loaded": 101977,
+      "duration_sec": 8.517,
+      "throughput_rows_per_sec": 11973.3,
+      "duckdb_size_mb": 95.26,
+      "peak_python_mem_mb": 2.04
+    }
+  ],
+  "bm02_query_latency_10_iters": [
+    {
+      "kpi": "KPI-01 & 02: Monthly Export Value & MoM%",
+      "raw_median_ms": 8.73,
+      "raw_p95_ms": 9.53,
+      "star_median_ms": 5.72,
+      "star_p95_ms": 6.21,
+      "mart_median_ms": 3.05,
+      "mart_p95_ms": 3.3,
+      "speedup_raw_vs_star_x": 1.53,
+      "speedup_raw_vs_mart_x": 2.86
+    },
+    {
+      "kpi": "KPI-03a: Top 15 International Markets Share",
+      "raw_median_ms": 15.79,
+      "raw_p95_ms": 17.71,
+      "star_median_ms": 5.17,
+      "star_p95_ms": 6.15,
+      "mart_median_ms": 2.67,
+      "mart_p95_ms": 3.25,
+      "speedup_raw_vs_star_x": 3.05,
+      "speedup_raw_vs_mart_x": 5.91
+    },
+    {
+      "kpi": "KPI-03b: Product Structure by HS4 Group",
+      "raw_median_ms": 12.19,
+      "raw_p95_ms": 12.99,
+      "star_median_ms": 4.34,
+      "star_p95_ms": 4.93,
+      "mart_median_ms": 2.33,
+      "mart_p95_ms": 3.4,
+      "speedup_raw_vs_star_x": 2.81,
+      "speedup_raw_vs_mart_x": 5.23
+    },
+    {
+      "kpi": "KPI-04: International Market Concentration (HHI)",
+      "raw_median_ms": 15.55,
+      "raw_p95_ms": 17.77,
+      "star_median_ms": 4.75,
+      "star_p95_ms": 5.77,
+      "mart_median_ms": 2.41,
+      "mart_p95_ms": 2.72,
+      "speedup_raw_vs_star_x": 3.27,
+      "speedup_raw_vs_mart_x": 6.45
+    },
+    {
+      "kpi": "KPI-05: Top 15 Identified B2B Customers (Entity Resolved)",
+      "raw_median_ms": 78.8,
+      "raw_p95_ms": 89.52,
+      "star_median_ms": 26.87,
+      "star_p95_ms": 29.03,
+      "mart_median_ms": 2.33,
+      "mart_p95_ms": 2.47,
+      "speedup_raw_vs_star_x": 2.93,
+      "speedup_raw_vs_mart_x": 33.82
+    }
+  ]
+}

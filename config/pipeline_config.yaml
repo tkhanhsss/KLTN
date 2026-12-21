@@ -1,0 +1,43 @@
+project:
+  name: "vietnam-fmcg-hs20-export-datamart"
+  thesis_title: "Xây dựng Customer & Market Data Mart cho hoạt động xuất khẩu FMCG Việt Nam nhóm rau quả chế biến từ dữ liệu hải quan (T2–T8/2026)"
+  scope_months:
+    - "2026-02"
+    - "2026-03"
+    - "2026-04"
+    - "2026-05"
+    - "2026-06"
+    - "2026-07"
+    - "2026-08"
+
+paths:
+  raw_excel_source: "data/raw_source/data_20_X_T2_T8_2026.xlsx"
+  raw_monthly_dir: "data/raw_monthly"
+  sample_dir: "data/sample"
+  mart_export_dir: "data/mart_exports"
+  warehouse_db: "warehouse/kltn_export.duckdb"
+  reports_dir: "reports"
+  config_dir: "config"
+
+privacy:
+  anonymize_exporter: true
+  anonymize_importer: false
+  hash_salt_env_var: "KLTN_ANON_SALT"
+  default_dev_salt: "kltn_hs20_2026_local_salt"
+
+data_quality:
+  hs_chapter_prefix: "20"
+  hs_expected_length: 8
+  price_mismatch_rel_tol: 0.01
+  price_mismatch_abs_tol: 0.01
+  severe_price_ratio_high: 10.0
+  severe_price_ratio_low: 0.1
+  extreme_unit_price_usd_per_kg: 100.0
+  extreme_row_value_usd: 5000000.0
+  contract_date_min_valid: "2020-01-01"
+  contract_date_max_valid: "2026-12-31"
+  reconciliation_usd_tol: 0.01
+
+sample_generation:
+  rows_per_month: 75
+  random_seed: 42

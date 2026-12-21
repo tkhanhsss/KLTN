@@ -1,0 +1,170 @@
+raw_country_name,market_name_std,market_scope,region_group
+,UNKNOWN,UNKNOWN,Unknown
+Viet Nam,Viet Nam,DOMESTIC_OR_EPE,Domestic / EPE
+China,China,INTERNATIONAL,East Asia
+Korea (Republic),South Korea,INTERNATIONAL,East Asia
+Japan,Japan,INTERNATIONAL,East Asia
+HongKong,Hong Kong,INTERNATIONAL,East Asia
+Taiwan,Taiwan,INTERNATIONAL,East Asia
+Mongolia,Mongolia,INTERNATIONAL,East Asia
+Macau,Macau,INTERNATIONAL,East Asia
+Singapore,Singapore,INTERNATIONAL,Southeast Asia
+Malaysia,Malaysia,INTERNATIONAL,Southeast Asia
+Philippines,Philippines,INTERNATIONAL,Southeast Asia
+Thailand,Thailand,INTERNATIONAL,Southeast Asia
+Indonesia,Indonesia,INTERNATIONAL,Southeast Asia
+Cambodia,Cambodia,INTERNATIONAL,Southeast Asia
+East Timor,Timor-Leste,INTERNATIONAL,Southeast Asia
+Laos,Laos,INTERNATIONAL,Southeast Asia
+Brunei Darussalam,Brunei,INTERNATIONAL,Southeast Asia
+Myanmar (Burma),Myanmar,INTERNATIONAL,Southeast Asia
+India,India,INTERNATIONAL,South & Central Asia
+Kazakhstan,Kazakhstan,INTERNATIONAL,South & Central Asia
+Sri Lanka,Sri Lanka,INTERNATIONAL,South & Central Asia
+Uzbekistan,Uzbekistan,INTERNATIONAL,South & Central Asia
+Tajikistan,Tajikistan,INTERNATIONAL,South & Central Asia
+Pakistan,Pakistan,INTERNATIONAL,South & Central Asia
+Kyrgyzstan,Kyrgyzstan,INTERNATIONAL,South & Central Asia
+Bangladesh,Bangladesh,INTERNATIONAL,South & Central Asia
+Maldives,Maldives,INTERNATIONAL,South & Central Asia
+Bhutan,Bhutan,INTERNATIONAL,South & Central Asia
+Nepal,Nepal,INTERNATIONAL,South & Central Asia
+Georgia,Georgia,INTERNATIONAL,South & Central Asia
+Armenia,Armenia,INTERNATIONAL,South & Central Asia
+Azerbaijan,Azerbaijan,INTERNATIONAL,South & Central Asia
+United Arab Emirates,United Arab Emirates,INTERNATIONAL,Middle East
+Turkey,Turkey,INTERNATIONAL,Middle East
+Jordan,Jordan,INTERNATIONAL,Middle East
+Israel,Israel,INTERNATIONAL,Middle East
+Saudi Arabia,Saudi Arabia,INTERNATIONAL,Middle East
+Qatar,Qatar,INTERNATIONAL,Middle East
+Iraq,Iraq,INTERNATIONAL,Middle East
+Iran (Islamic Rep.),Iran,INTERNATIONAL,Middle East
+Kuwait,Kuwait,INTERNATIONAL,Middle East
+Bahrain,Bahrain,INTERNATIONAL,Middle East
+Lebanon,Lebanon,INTERNATIONAL,Middle East
+Palestine,Palestine,INTERNATIONAL,Middle East
+Oman,Oman,INTERNATIONAL,Middle East
+Cyprus,Cyprus,INTERNATIONAL,Middle East
+Syrian Arab (Rep.),Syria,INTERNATIONAL,Middle East
+Yemen,Yemen,INTERNATIONAL,Middle East
+United States of America,United States of America,INTERNATIONAL,North America
+Canada,Canada,INTERNATIONAL,North America
+Puerto Rico,Puerto Rico,INTERNATIONAL,North America
+Mexico,Mexico,INTERNATIONAL,North America
+Bermuda,Bermuda,INTERNATIONAL,North America
+Germany,Germany,INTERNATIONAL,Europe
+Netherlands,Netherlands,INTERNATIONAL,Europe
+Switzerland,Switzerland,INTERNATIONAL,Europe
+Russian Federation,Russian Federation,INTERNATIONAL,Europe
+United Kingdom,United Kingdom,INTERNATIONAL,Europe
+Italy,Italy,INTERNATIONAL,Europe
+Poland,Poland,INTERNATIONAL,Europe
+Spain,Spain,INTERNATIONAL,Europe
+France,France,INTERNATIONAL,Europe
+Sweden,Sweden,INTERNATIONAL,Europe
+Denmark,Denmark,INTERNATIONAL,Europe
+Lithuania,Lithuania,INTERNATIONAL,Europe
+Romania,Romania,INTERNATIONAL,Europe
+Austria,Austria,INTERNATIONAL,Europe
+Norway,Norway,INTERNATIONAL,Europe
+Greece,Greece,INTERNATIONAL,Europe
+Czech Republic,Czech Republic,INTERNATIONAL,Europe
+Belgium,Belgium,INTERNATIONAL,Europe
+Ukraine,Ukraine,INTERNATIONAL,Europe
+Bulgaria,Bulgaria,INTERNATIONAL,Europe
+Belarus,Belarus,INTERNATIONAL,Europe
+Latvia,Latvia,INTERNATIONAL,Europe
+Portugal,Portugal,INTERNATIONAL,Europe
+Slovakia (Slovak Rep.),Slovakia,INTERNATIONAL,Europe
+Estonia,Estonia,INTERNATIONAL,Europe
+Finland,Finland,INTERNATIONAL,Europe
+Slovenia,Slovenia,INTERNATIONAL,Europe
+Hungary,Hungary,INTERNATIONAL,Europe
+Iceland,Iceland,INTERNATIONAL,Europe
+Moldova (Rep.),Moldova,INTERNATIONAL,Europe
+Serbia,Serbia,INTERNATIONAL,Europe
+Ireland,Ireland,INTERNATIONAL,Europe
+Macedonia,North Macedonia,INTERNATIONAL,Europe
+Liechtenstein,Liechtenstein,INTERNATIONAL,Europe
+Malta,Malta,INTERNATIONAL,Europe
+Australia,Australia,INTERNATIONAL,Oceania
+New Zealand,New Zealand,INTERNATIONAL,Oceania
+Vanuatu,Vanuatu,INTERNATIONAL,Oceania
+Guam,Guam,INTERNATIONAL,Oceania
+Kiribati,Kiribati,INTERNATIONAL,Oceania
+Solomon Islands,Solomon Islands,INTERNATIONAL,Oceania
+Micronesia (Federated State),Micronesia,INTERNATIONAL,Oceania
+American Samoa,American Samoa,INTERNATIONAL,Oceania
+Fiji,Fiji,INTERNATIONAL,Oceania
+New Caledonia,New Caledonia,INTERNATIONAL,Oceania
+Marshall Islands,Marshall Islands,INTERNATIONAL,Oceania
+Palau,Palau,INTERNATIONAL,Oceania
+Brazil,Brazil,INTERNATIONAL,Latin America & Caribbean
+Chile,Chile,INTERNATIONAL,Latin America & Caribbean
+Guatemala,Guatemala,INTERNATIONAL,Latin America & Caribbean
+Belize,Belize,INTERNATIONAL,Latin America & Caribbean
+Guyana,Guyana,INTERNATIONAL,Latin America & Caribbean
+UruGuay,Uruguay,INTERNATIONAL,Latin America & Caribbean
+Jamaica,Jamaica,INTERNATIONAL,Latin America & Caribbean
+Panama,Panama,INTERNATIONAL,Latin America & Caribbean
+British Virgin Islands,British Virgin Islands,INTERNATIONAL,Latin America & Caribbean
+Suriname,Suriname,INTERNATIONAL,Latin America & Caribbean
+El Salvador,El Salvador,INTERNATIONAL,Latin America & Caribbean
+Colombia,Colombia,INTERNATIONAL,Latin America & Caribbean
+Haiti,Haiti,INTERNATIONAL,Latin America & Caribbean
+Virgin Islands (U.S.),U.S. Virgin Islands,INTERNATIONAL,Latin America & Caribbean
+Dominican Republic,Dominican Republic,INTERNATIONAL,Latin America & Caribbean
+Bahamas,Bahamas,INTERNATIONAL,Latin America & Caribbean
+Trinidad & Tobago,Trinidad & Tobago,INTERNATIONAL,Latin America & Caribbean
+Guadeloupe,Guadeloupe,INTERNATIONAL,Latin America & Caribbean
+Martinique,Martinique,INTERNATIONAL,Latin America & Caribbean
+Costa Rica,Costa Rica,INTERNATIONAL,Latin America & Caribbean
+Honduras,Honduras,INTERNATIONAL,Latin America & Caribbean
+Cuba,Cuba,INTERNATIONAL,Latin America & Caribbean
+Venezuela,Venezuela,INTERNATIONAL,Latin America & Caribbean
+Peru,Peru,INTERNATIONAL,Latin America & Caribbean
+Antigua and Barbuda,Antigua and Barbuda,INTERNATIONAL,Latin America & Caribbean
+Mali,Mali,INTERNATIONAL,Africa
+South Africa,South Africa,INTERNATIONAL,Africa
+Gambia,Gambia,INTERNATIONAL,Africa
+Burkina Faso,Burkina Faso,INTERNATIONAL,Africa
+Chad,Chad,INTERNATIONAL,Africa
+Egypt,Egypt,INTERNATIONAL,Africa
+Nigeria,Nigeria,INTERNATIONAL,Africa
+Mauritius,Mauritius,INTERNATIONAL,Africa
+Guinea,Guinea,INTERNATIONAL,Africa
+Cote DIvoire (Ivory Coast),Cote d'Ivoire,INTERNATIONAL,Africa
+Morocco,Morocco,INTERNATIONAL,Africa
+Libyan Arab Jamahiriya,Libya,INTERNATIONAL,Africa
+Gabon,Gabon,INTERNATIONAL,Africa
+Senegal,Senegal,INTERNATIONAL,Africa
+Togo,Togo,INTERNATIONAL,Africa
+Ghana,Ghana,INTERNATIONAL,Africa
+Cameroon,Cameroon,INTERNATIONAL,Africa
+Liberia,Liberia,INTERNATIONAL,Africa
+Mayotte,Mayotte,INTERNATIONAL,Africa
+Swaziland,Eswatini,INTERNATIONAL,Africa
+Mauritania,Mauritania,INTERNATIONAL,Africa
+Somalia,Somalia,INTERNATIONAL,Africa
+Niger,Niger,INTERNATIONAL,Africa
+Djibouti,Djibouti,INTERNATIONAL,Africa
+Benin,Benin,INTERNATIONAL,Africa
+Seychelles,Seychelles,INTERNATIONAL,Africa
+Central African Republic,Central African Republic,INTERNATIONAL,Africa
+Sierra Leone,Sierra Leone,INTERNATIONAL,Africa
+Congo,Republic of the Congo,INTERNATIONAL,Africa
+Comoros,Comoros,INTERNATIONAL,Africa
+Reunion,Reunion,INTERNATIONAL,Africa
+Sao Tome & Principe,Sao Tome & Principe,INTERNATIONAL,Africa
+Zimbabwe,Zimbabwe,INTERNATIONAL,Africa
+Congo (Democratic Rep.),DR Congo,INTERNATIONAL,Africa
+Guinea-Bissau,Guinea-Bissau,INTERNATIONAL,Africa
+Zambia,Zambia,INTERNATIONAL,Africa
+Mozambique,Mozambique,INTERNATIONAL,Africa
+Equatorial Guinea,Equatorial Guinea,INTERNATIONAL,Africa
+Botswana,Botswana,INTERNATIONAL,Africa
+Tanzania (United Rep.),Tanzania,INTERNATIONAL,Africa
+Uganda,Uganda,INTERNATIONAL,Africa
+Angola,Angola,INTERNATIONAL,Africa
+Ethiopia,Ethiopia,INTERNATIONAL,Africa

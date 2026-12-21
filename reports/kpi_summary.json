@@ -1,0 +1,683 @@
+{
+  "generated_at_utc": "2026-12-20T19:33:36.869708+00:00",
+  "table_counts": {
+    "raw.export_declarations": 101977,
+    "staging.stg_export_lines": 101977,
+    "mart.dim_date": 210,
+    "mart.dim_customer": 5323,
+    "mart.dim_exporter": 1255,
+    "mart.dim_market": 169,
+    "mart.dim_product": 86,
+    "mart.fact_export_line": 101977,
+    "mart.mart_market_monthly": 6387,
+    "mart.mart_customer_summary": 5322
+  },
+  "kpi_hhi": {
+    "active_international_markets": 167,
+    "total_international_clean_usd": 1234371510.14,
+    "hhi_index": 924.9,
+    "cr5_top5_share_pct": 59.5,
+    "cr10_top10_share_pct": 75.54
+  },
+  "kpi_monthly": [
+    {
+      "report_month": "2026-02",
+      "line_count": 11026,
+      "reported_usd": 148818791.02,
+      "clean_usd": 114701894.45,
+      "anomaly_usd": 34116896.57,
+      "mom_reported_pct": NaN,
+      "mom_clean_pct": NaN
+    },
+    {
+      "report_month": "2026-03",
+      "line_count": 14692,
+      "reported_usd": 172454570.87,
+      "clean_usd": 172454166.76,
+      "anomaly_usd": 404.11,
+      "mom_reported_pct": 15.88,
+      "mom_clean_pct": 50.35
+    },
+    {
+      "report_month": "2026-04",
+      "line_count": 14769,
+      "reported_usd": 185344470.65,
+      "clean_usd": 185029881.44,
+      "anomaly_usd": 314589.21,
+      "mom_reported_pct": 7.47,
+      "mom_clean_pct": 7.29
+    },
+    {
+      "report_month": "2026-05",
+      "line_count": 15142,
+      "reported_usd": 275084653.89,
+      "clean_usd": 217644861.92,
+      "anomaly_usd": 57439791.97,
+      "mom_reported_pct": 48.42,
+      "mom_clean_pct": 17.63
+    },
+    {
+      "report_month": "2026-06",
+      "line_count": 14791,
+      "reported_usd": 183728765.48,
+      "clean_usd": 183649074.4,
+      "anomaly_usd": 79691.08,
+      "mom_reported_pct": -33.21,
+      "mom_clean_pct": -15.62
+    },
+    {
+      "report_month": "2026-07",
+      "line_count": 15765,
+      "reported_usd": 200303200.95,
+      "clean_usd": 200209929.57,
+      "anomaly_usd": 93271.38,
+      "mom_reported_pct": 9.02,
+      "mom_clean_pct": 9.02
+    },
+    {
+      "report_month": "2026-08",
+      "line_count": 15792,
+      "reported_usd": 202854078.33,
+      "clean_usd": 202747667.71,
+      "anomaly_usd": 106410.61,
+      "mom_reported_pct": 1.27,
+      "mom_clean_pct": 1.27
+    }
+  ],
+  "kpi_top15_markets": [
+    {
+      "market_name_std": "China",
+      "region_group": "East Asia",
+      "line_count": 3951,
+      "clean_usd": 221949602.49,
+      "share_pct": 17.98
+    },
+    {
+      "market_name_std": "United States of America",
+      "region_group": "North America",
+      "line_count": 13279,
+      "clean_usd": 212376075.44,
+      "share_pct": 17.21
+    },
+    {
+      "market_name_std": "Singapore",
+      "region_group": "Southeast Asia",
+      "line_count": 4394,
+      "clean_usd": 155254569.87,
+      "share_pct": 12.58
+    },
+    {
+      "market_name_std": "Japan",
+      "region_group": "East Asia",
+      "line_count": 5220,
+      "clean_usd": 72443329.32,
+      "share_pct": 5.87
+    },
+    {
+      "market_name_std": "South Korea",
+      "region_group": "East Asia",
+      "line_count": 14784,
+      "clean_usd": 72394971.36,
+      "share_pct": 5.86
+    },
+    {
+      "market_name_std": "Australia",
+      "region_group": "Oceania",
+      "line_count": 3931,
+      "clean_usd": 48670370.44,
+      "share_pct": 3.94
+    },
+    {
+      "market_name_std": "Hong Kong",
+      "region_group": "East Asia",
+      "line_count": 1800,
+      "clean_usd": 44811636.94,
+      "share_pct": 3.63
+    },
+    {
+      "market_name_std": "Taiwan",
+      "region_group": "East Asia",
+      "line_count": 7992,
+      "clean_usd": 43064698.97,
+      "share_pct": 3.49
+    },
+    {
+      "market_name_std": "Germany",
+      "region_group": "Europe",
+      "line_count": 639,
+      "clean_usd": 30749937.0,
+      "share_pct": 2.49
+    },
+    {
+      "market_name_std": "Netherlands",
+      "region_group": "Europe",
+      "line_count": 994,
+      "clean_usd": 30687285.19,
+      "share_pct": 2.49
+    },
+    {
+      "market_name_std": "Canada",
+      "region_group": "North America",
+      "line_count": 1958,
+      "clean_usd": 29715558.46,
+      "share_pct": 2.41
+    },
+    {
+      "market_name_std": "Switzerland",
+      "region_group": "Europe",
+      "line_count": 267,
+      "clean_usd": 22869916.83,
+      "share_pct": 1.85
+    },
+    {
+      "market_name_std": "United Arab Emirates",
+      "region_group": "Middle East",
+      "line_count": 1371,
+      "clean_usd": 22830581.02,
+      "share_pct": 1.85
+    },
+    {
+      "market_name_std": "Russian Federation",
+      "region_group": "Europe",
+      "line_count": 1319,
+      "clean_usd": 22773066.96,
+      "share_pct": 1.84
+    },
+    {
+      "market_name_std": "United Kingdom",
+      "region_group": "Europe",
+      "line_count": 1022,
+      "clean_usd": 18618706.31,
+      "share_pct": 1.51
+    }
+  ],
+  "kpi_hs4_mix": [
+    {
+      "hs_code_4": "2008",
+      "hs4_group_name_vi": "Quả, quả hạch và các phần ăn được khác của cây chế biến/bảo quản khác (gồm hạt điều chế biến, trái cây sấy)",
+      "line_count": 43992,
+      "reported_usd": 737294563.46,
+      "clean_usd": 688523950.24,
+      "clean_share_pct": 53.94
+    },
+    {
+      "hs_code_4": "2009",
+      "hs4_group_name_vi": "Nước ép trái cây, quả hạch (kể cả hèm nho và nước dừa) và nước ép rau",
+      "line_count": 25485,
+      "reported_usd": 442091192.77,
+      "clean_usd": 400512746.38,
+      "clean_share_pct": 31.38
+    },
+    {
+      "hs_code_4": "2005",
+      "hs4_group_name_vi": "Rau khác đã chế biến hoặc bảo quản, không đông lạnh",
+      "line_count": 5780,
+      "reported_usd": 45783335.32,
+      "clean_usd": 44295927.33,
+      "clean_share_pct": 3.47
+    },
+    {
+      "hs_code_4": "2006",
+      "hs4_group_name_vi": "Rau quả hạt và vỏ quả bảo quản bằng đường (sấy tẩm, tráng đường)",
+      "line_count": 1915,
+      "reported_usd": 41284205.27,
+      "clean_usd": 41284205.27,
+      "clean_share_pct": 3.23
+    },
+    {
+      "hs_code_4": "2007",
+      "hs4_group_name_vi": "Mứt, thạch trái cây, mứt cam chanh, bột nghiền và bột nhão quả/hạt",
+      "line_count": 15930,
+      "reported_usd": 40772208.8,
+      "clean_usd": 40767965.47,
+      "clean_share_pct": 3.19
+    },
+    {
+      "hs_code_4": "2004",
+      "hs4_group_name_vi": "Rau khác đã chế biến hoặc bảo quản, đông lạnh",
+      "line_count": 3073,
+      "reported_usd": 34956515.17,
+      "clean_usd": 34646171.17,
+      "clean_share_pct": 2.71
+    },
+    {
+      "hs_code_4": "2001",
+      "hs4_group_name_vi": "Rau quả hạt chế biến hoặc bảo quản bằng giấm hoặc axit axetic",
+      "line_count": 5282,
+      "reported_usd": 22923393.26,
+      "clean_usd": 22923393.26,
+      "clean_share_pct": 1.8
+    },
+    {
+      "hs_code_4": "2003",
+      "hs4_group_name_vi": "Nấm và nấm cục đã chế biến hoặc bảo quản theo cách khác",
+      "line_count": 319,
+      "reported_usd": 2921220.44,
+      "clean_usd": 2921220.44,
+      "clean_share_pct": 0.23
+    },
+    {
+      "hs_code_4": "2002",
+      "hs4_group_name_vi": "Cà chua đã chế biến hoặc bảo quản theo cách khác trừ bằng giấm",
+      "line_count": 201,
+      "reported_usd": 561896.69,
+      "clean_usd": 561896.69,
+      "clean_share_pct": 0.04
+    }
+  ],
+  "kpi_top15_customers": [
+    {
+      "customer_display_name": "OLAM INTERNATIONAL LIMITED",
+      "raw_variant_count": 2,
+      "declaration_count_clean": 2585,
+      "line_count_clean": 4303,
+      "clean_usd_value": 328355758.13,
+      "avg_usd_per_decl": 127023.5,
+      "distinct_markets_clean": 36,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "SAM'S (SHANGHAI) INVESTMENT CO. LTD.",
+      "raw_variant_count": 2,
+      "declaration_count_clean": 209,
+      "line_count_clean": 294,
+      "clean_usd_value": 41790915.57,
+      "avg_usd_per_decl": 199956.53,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "STAR SNACKS CO. LLC",
+      "raw_variant_count": 3,
+      "declaration_count_clean": 305,
+      "line_count_clean": 1139,
+      "clean_usd_value": 30321794.49,
+      "avg_usd_per_decl": 99415.72,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "HK GOLDLAND DEVELOPMENT LIMITED",
+      "raw_variant_count": 1,
+      "declaration_count_clean": 53,
+      "line_count_clean": 125,
+      "clean_usd_value": 22532157.56,
+      "avg_usd_per_decl": 425135.05,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 5
+    },
+    {
+      "customer_display_name": "FLAGFOOD AG",
+      "raw_variant_count": 1,
+      "declaration_count_clean": 86,
+      "line_count_clean": 102,
+      "clean_usd_value": 19876684.78,
+      "avg_usd_per_decl": 231124.24,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "REHENG INTERNATIONAL PTE. LTD",
+      "raw_variant_count": 1,
+      "declaration_count_clean": 277,
+      "line_count_clean": 434,
+      "clean_usd_value": 17457489.41,
+      "avg_usd_per_decl": 63023.43,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "CHAMGOEUL CO., LTD.",
+      "raw_variant_count": 1,
+      "declaration_count_clean": 79,
+      "line_count_clean": 88,
+      "clean_usd_value": 14412033.44,
+      "avg_usd_per_decl": 182430.8,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "OLDE THOMPSON LLC",
+      "raw_variant_count": 1,
+      "declaration_count_clean": 119,
+      "line_count_clean": 168,
+      "clean_usd_value": 14326125.4,
+      "avg_usd_per_decl": 120387.61,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "NATURAL RAW C PTY LTD",
+      "raw_variant_count": 1,
+      "declaration_count_clean": 353,
+      "line_count_clean": 461,
+      "clean_usd_value": 12868142.62,
+      "avg_usd_per_decl": 36453.66,
+      "distinct_markets_clean": 3,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "TROPIKAL GLOBAL L.L.C - FZ",
+      "raw_variant_count": 2,
+      "declaration_count_clean": 97,
+      "line_count_clean": 116,
+      "clean_usd_value": 10178305.37,
+      "avg_usd_per_decl": 104930.98,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "ALL MARKET SINGAPORE PTE. LTD.",
+      "raw_variant_count": 2,
+      "declaration_count_clean": 156,
+      "line_count_clean": 195,
+      "clean_usd_value": 9180284.43,
+      "avg_usd_per_decl": 58847.98,
+      "distinct_markets_clean": 3,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "CHINA PLAITED PRODUCTS IMP. & EXP. CORP.LTD.",
+      "raw_variant_count": 1,
+      "declaration_count_clean": 52,
+      "line_count_clean": 73,
+      "clean_usd_value": 8910306.68,
+      "avg_usd_per_decl": 171352.05,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "H2COCO PTY LTD",
+      "raw_variant_count": 3,
+      "declaration_count_clean": 462,
+      "line_count_clean": 765,
+      "clean_usd_value": 8475401.59,
+      "avg_usd_per_decl": 18345.03,
+      "distinct_markets_clean": 3,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "HAINAN XIAO BROTHERS IMPORT AND EXPORT TRADING CO., LTD",
+      "raw_variant_count": 1,
+      "declaration_count_clean": 97,
+      "line_count_clean": 108,
+      "clean_usd_value": 8053457.43,
+      "avg_usd_per_decl": 83025.33,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    },
+    {
+      "customer_display_name": "FENGLE FOODS (KUNSHAN) CO. LTD.",
+      "raw_variant_count": 3,
+      "declaration_count_clean": 117,
+      "line_count_clean": 127,
+      "clean_usd_value": 7668205.87,
+      "avg_usd_per_decl": 65540.22,
+      "distinct_markets_clean": 1,
+      "active_months_clean": 7
+    }
+  ],
+  "customer_segmentation": [
+    {
+      "customer_type": "IDENTIFIED_B2B",
+      "is_identifiable": true,
+      "customer_entities": 5305,
+      "lines_all": 91325.0,
+      "reported_usd": 1307292512.86,
+      "clean_usd": 1272137701.14
+    },
+    {
+      "customer_type": "RETAIL_AIRPORT",
+      "is_identifiable": false,
+      "customer_entities": 13,
+      "lines_all": 8682.0,
+      "reported_usd": 60814366.35,
+      "clean_usd": 3897795.06
+    },
+    {
+      "customer_type": "PASSENGER",
+      "is_identifiable": false,
+      "customer_entities": 4,
+      "lines_all": 1970.0,
+      "reported_usd": 481651.98,
+      "clean_usd": 401980.05
+    }
+  ],
+  "case_study_usa_hs2009": {
+    "lines": 5357,
+    "declarations": 2184,
+    "identified_importers": 260,
+    "reported_usd": 81532372.98,
+    "clean_usd": 81532364.83,
+    "top15_buyers": [
+      {
+        "customer_display_name": "OLDE THOMPSON LLC",
+        "declarations": 119,
+        "lines": 168,
+        "clean_usd": 14326125.4
+      },
+      {
+        "customer_display_name": "ADVANCED BUSINESS STRATEGIES LLC",
+        "declarations": 275,
+        "lines": 362,
+        "clean_usd": 6851196.69
+      },
+      {
+        "customer_display_name": "VINUT USA LLC",
+        "declarations": 106,
+        "lines": 544,
+        "clean_usd": 5254666.16
+      },
+      {
+        "customer_display_name": "ALL MARKET SINGAPORE PTE. LTD.",
+        "declarations": 52,
+        "lines": 66,
+        "clean_usd": 3873603.72
+      },
+      {
+        "customer_display_name": "ITI TROPICALS",
+        "declarations": 14,
+        "lines": 49,
+        "clean_usd": 3413471.09
+      },
+      {
+        "customer_display_name": "LUNG TANG INTERNATIONAL TRADING COMPANY.",
+        "declarations": 120,
+        "lines": 272,
+        "clean_usd": 2799573.25
+      },
+      {
+        "customer_display_name": "MARICARMEN MANESES DENNICK FRUITSOURCE, LLC",
+        "declarations": 6,
+        "lines": 11,
+        "clean_usd": 2525979.64
+      },
+      {
+        "customer_display_name": "NILO BRANDS INC",
+        "declarations": 27,
+        "lines": 118,
+        "clean_usd": 2489437.21
+      },
+      {
+        "customer_display_name": "KING JUICE COMPANY, INCORPORATED",
+        "declarations": 74,
+        "lines": 97,
+        "clean_usd": 2212737.25
+      },
+      {
+        "customer_display_name": "MELA WATER INC",
+        "declarations": 43,
+        "lines": 57,
+        "clean_usd": 2012790.01
+      },
+      {
+        "customer_display_name": "CONCORD SALES AND MARKETING LLC",
+        "declarations": 47,
+        "lines": 65,
+        "clean_usd": 1910330.65
+      },
+      {
+        "customer_display_name": "AMERICAN BEVERAGE MARKETERS",
+        "declarations": 32,
+        "lines": 32,
+        "clean_usd": 1775232.0
+      },
+      {
+        "customer_display_name": "GLOBAL GARLIC INC",
+        "declarations": 52,
+        "lines": 146,
+        "clean_usd": 1574316.5
+      },
+      {
+        "customer_display_name": "B T M USA INC",
+        "declarations": 49,
+        "lines": 59,
+        "clean_usd": 1226134.87
+      },
+      {
+        "customer_display_name": "GRACEKENNEDY FOODS (USA) LLC",
+        "declarations": 48,
+        "lines": 57,
+        "clean_usd": 1047609.86
+      }
+    ],
+    "top10_hs8": [
+      {
+        "hs_code_8": "20098999",
+        "lines": 3956,
+        "clean_usd": 65734647.86
+      },
+      {
+        "hs_code_8": "20098920",
+        "lines": 853,
+        "clean_usd": 10155353.56
+      },
+      {
+        "hs_code_8": "20094900",
+        "lines": 18,
+        "clean_usd": 1746056.9
+      },
+      {
+        "hs_code_8": "20099099",
+        "lines": 111,
+        "clean_usd": 1679197.9
+      },
+      {
+        "hs_code_8": "20094100",
+        "lines": 188,
+        "clean_usd": 1330964.18
+      },
+      {
+        "hs_code_8": "20091200",
+        "lines": 52,
+        "clean_usd": 238547.59
+      },
+      {
+        "hs_code_8": "20093900",
+        "lines": 52,
+        "clean_usd": 206198.41
+      },
+      {
+        "hs_code_8": "20096100",
+        "lines": 31,
+        "clean_usd": 171930.89
+      },
+      {
+        "hs_code_8": "20097100",
+        "lines": 24,
+        "clean_usd": 126015.96
+      },
+      {
+        "hs_code_8": "20098190",
+        "lines": 15,
+        "clean_usd": 67436.22
+      }
+    ]
+  },
+  "reconciliation_latest": [
+    {
+      "report_month": "2026-02",
+      "raw_rows": 11026,
+      "staging_rows": 11026,
+      "fact_rows": 11026,
+      "mart_rows": 11026,
+      "raw_usd": 148818791.02,
+      "mart_usd": 148818791.02,
+      "row_diff": 0,
+      "usd_diff": 0.0,
+      "reconcile_status": "PASS"
+    },
+    {
+      "report_month": "2026-03",
+      "raw_rows": 14692,
+      "staging_rows": 14692,
+      "fact_rows": 14692,
+      "mart_rows": 14692,
+      "raw_usd": 172454570.87,
+      "mart_usd": 172454570.87,
+      "row_diff": 0,
+      "usd_diff": 0.0,
+      "reconcile_status": "PASS"
+    },
+    {
+      "report_month": "2026-04",
+      "raw_rows": 14769,
+      "staging_rows": 14769,
+      "fact_rows": 14769,
+      "mart_rows": 14769,
+      "raw_usd": 185344470.65,
+      "mart_usd": 185344470.65,
+      "row_diff": 0,
+      "usd_diff": 1e-06,
+      "reconcile_status": "PASS"
+    },
+    {
+      "report_month": "2026-05",
+      "raw_rows": 15142,
+      "staging_rows": 15142,
+      "fact_rows": 15142,
+      "mart_rows": 15142,
+      "raw_usd": 275084653.89,
+      "mart_usd": 275084653.89,
+      "row_diff": 0,
+      "usd_diff": 1e-06,
+      "reconcile_status": "PASS"
+    },
+    {
+      "report_month": "2026-06",
+      "raw_rows": 14791,
+      "staging_rows": 14791,
+      "fact_rows": 14791,
+      "mart_rows": 14791,
+      "raw_usd": 183728765.48,
+      "mart_usd": 183728765.48,
+      "row_diff": 0,
+      "usd_diff": 0.0,
+      "reconcile_status": "PASS"
+    },
+    {
+      "report_month": "2026-07",
+      "raw_rows": 15765,
+      "staging_rows": 15765,
+      "fact_rows": 15765,
+      "mart_rows": 15765,
+      "raw_usd": 200303200.95,
+      "mart_usd": 200303200.95,
+      "row_diff": 0,
+      "usd_diff": 0.0,
+      "reconcile_status": "PASS"
+    },
+    {
+      "report_month": "2026-08",
+      "raw_rows": 15792,
+      "staging_rows": 15792,
+      "fact_rows": 15792,
+      "mart_rows": 15792,
+      "raw_usd": 202854078.33,
+      "mart_usd": 202854078.33,
+      "row_diff": 0,
+      "usd_diff": 1e-06,
+      "reconcile_status": "PASS"
+    }
+  ]
+}

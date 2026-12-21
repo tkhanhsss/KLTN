@@ -1,0 +1,102 @@
+<mxfile host="app.diagrams.net" modified="2026-12-21T03:10:00.000Z" agent="draw.io" version="24.7.0" type="device">
+  <diagram id="arch-3layers" name="Kien-truc-3-tang">
+    <mxGraphModel dx="1240" dy="540" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ZONE 1: SOURCE & LANDING -->
+        <mxCell id="z1" value="1. Nguồn dữ liệu &amp; Landing" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#444444;dashed=1;dashPattern=6 4;verticalAlign=top;align=center;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#000000;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="230" height="410" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s1" value="&lt;b&gt;Excel Hải quan gốc&lt;/b&gt;&lt;br/&gt;data_20_X_T2_T8_2026.xlsx&lt;br/&gt;101.977 dòng | 33 cột" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;size=0.18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="190" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s2" value="&lt;b&gt;07 Tệp Parquet tháng&lt;/b&gt;&lt;br/&gt;export_2026_02..08.parquet&lt;br/&gt;+ mẫu ẩn danh (525 dòng)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="235" width="190" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_s1_s2" value="split_monthly.py" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" source="s1" target="s2" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ZONE 2: DUCKDB 3-LAYER WAREHOUSE -->
+        <mxCell id="z2" value="2. Kho dữ liệu cục bộ DuckDB (warehouse/kltn_export.duckdb)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#222222;dashed=1;dashPattern=6 4;verticalAlign=top;align=center;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#000000;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="285" y="20" width="665" height="410" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="db_raw" value="&lt;b&gt;Tầng Raw&lt;/b&gt;&lt;br/&gt;&lt;i&gt;raw.export_declarations&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• Lưu nguyên 33 cột gốc&lt;br/&gt;• Phân vùng report_month&lt;br/&gt;• Bảo toàn 100% nguồn" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=13;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;align=center;" vertex="1" parent="1">
+          <mxGeometry x="305" y="75" width="175" height="185" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="db_stg" value="&lt;b&gt;Tầng Staging&lt;/b&gt;&lt;br/&gt;&lt;i&gt;staging.stg_export_lines&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• Khôi phục MST &amp;amp; ẩn danh&lt;br/&gt;• Hợp nhất tên đối tác&lt;br/&gt;• Quy đổi kg &amp;amp; gắn cờ DQ" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=13;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;align=center;" vertex="1" parent="1">
+          <mxGeometry x="530" y="75" width="175" height="185" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="db_mart" value="&lt;b&gt;Tầng Mart (Star Schema)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;fact_export_line + 5 dim_*&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• mart_market_monthly&lt;br/&gt;• mart_customer_summary&lt;br/&gt;• vw_case_study_usa_juice" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=13;fillColor=#f5f5f5;strokeColor=#000000;strokeWidth=1.4;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;align=center;" vertex="1" parent="1">
+          <mxGeometry x="755" y="75" width="175" height="185" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="meta_bar" value="&lt;b&gt;Lớp quản trị, siêu dữ liệu &amp;amp; cấu hình (schema meta &amp;amp; config/)&lt;/b&gt;&lt;br/&gt;Danh mục tham chiếu: hs20_reference.csv | market_region_map.csv | customer_mapping.csv&lt;br/&gt;Nhật ký kiểm toán: meta.file_manifest (SHA-256) | meta.pipeline_runs | meta.reconciliation_log" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="305" y="315" width="625" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- CONNECTORS INSIDE & INTO ZONE 2 -->
+        <mxCell id="e_s2_raw" value="Nạp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.72;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" source="s2" target="db_raw" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="268" y="293"/>
+              <mxPoint x="268" y="208"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_raw_stg" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" source="db_raw" target="db_stg" parent="1">
+          <mxGeometry y="6" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_stg_mart" value="Upsert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11;fontColor=#000000;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" source="db_stg" target="db_mart" parent="1">
+          <mxGeometry y="6" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_meta_raw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.15;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;strokeColor=#333333;strokeWidth=1.1;" edge="1" source="meta_bar" target="db_raw" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_meta_stg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;strokeColor=#333333;strokeWidth=1.1;" edge="1" source="meta_bar" target="db_stg" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_meta_mart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;strokeColor=#333333;strokeWidth=1.1;" edge="1" source="meta_bar" target="db_mart" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ZONE 3: TESTING & BI -->
+        <mxCell id="z3" value="3. Kiểm thử &amp; Khai thác BI" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#444444;dashed=1;dashPattern=6 4;verticalAlign=top;align=center;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#000000;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="985" y="20" width="235" height="410" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="out_qa" value="&lt;b&gt;Kiểm thử tự động (Pytest)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;11/11 bài kiểm thử PASS&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• DQ-01..04 &amp;amp; Đối soát 3 tầng&lt;br/&gt;• Lũy đẳng &amp;amp; 6 Fault Injection&lt;br/&gt;• Benchmark hiệu năng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="75" width="195" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="out_bi" value="&lt;b&gt;Power BI Desktop&lt;/b&gt;&lt;br/&gt;&lt;i&gt;data/mart_exports/*.parquet&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;• 05 KPI (Gốc vs. Sạch)&lt;br/&gt;• Thị trường &amp;amp; chỉ số HHI&lt;br/&gt;• Case Study Hoa Kỳ HS 2009" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=11.5;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="255" width="195" height="135" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_mart_qa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.36;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.2;" edge="1" source="db_mart" target="out_qa" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_mart_bi" value="Parquet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.72;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=10.5;fontColor=#000000;labelBackgroundColor=#ffffff;" edge="1" source="db_mart" target="out_bi" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="967" y="208"/>
+              <mxPoint x="967" y="323"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
